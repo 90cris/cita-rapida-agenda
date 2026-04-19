@@ -1,43 +1,29 @@
-# Astro Starter Kit: Minimal
+# 📅 CitaRápida - Agenda Online
 
-```sh
-npm create astro@latest -- --template minimal
-```
+Sistema de agendamiento de citas en tiempo real diseñado para profesionales. Este proyecto permite a los clientes reservar horas disponibles y al administrador visualizar las citas confirmadas de manera instantánea.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## 🚀 Tecnologías Utilizadas
 
-## 🚀 Project Structure
+El proyecto utiliza un stack moderno y eficiente:
 
-Inside of your Astro project, you'll see the following folders and files:
+* **Frontend**: [Astro](https://astro.build/) (Framework principal para optimización de rendimiento).
+* **Interfaz de Usuario**: [React](https://reactjs.org/) (Componentes interactivos y manejo de estado).
+* **Base de Datos y Backend**: [Firebase Firestore](https://firebase.google.com/products/firestore) (Base de datos NoSQL en tiempo real).
+* **Lenguaje**: [TypeScript](https://www.typescriptlang.org/) (Tipado estático para un código más robusto).
+* **Estilos**: [Tailwind CSS](https://tailwindcss.com/) (Diseño responsivo y utilitario).
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+## 🛠️ Cómo se realizó el proyecto
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+El desarrollo se dividió en fases clave para asegurar la escalabilidad:
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+1.  **Configuración de Firebase**: Se implementó una colección en Cloud Firestore llamada `citas` con reglas de seguridad específicas para proteger los datos.
+2.  **Arquitectura de Componentes**: Se utilizó React para crear la lógica de la agenda (`AgendaReact.tsx`), permitiendo validaciones complejas de horarios ocupados antes de guardar en la base de datos.
+3.  **Lógica en Tiempo Real**: Gracias al SDK de Firebase (`onSnapshot`), el listado de citas se actualiza automáticamente en la pantalla sin necesidad de recargar la página.
+4.  **Diseño UI/UX**: Se aplicó una estética médica profesional utilizando capas de desenfoque (`backdrop-blur`) y fondos personalizados para mejorar la experiencia del usuario.
+5.  **Optimización**: Se configuraron índices compuestos en Firebase para permitir consultas ordenadas por fecha y hora de forma eficiente.
 
-Any static assets, like images, can be placed in the `public/` directory.
+## 📦 Instalación y Uso
 
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+1. Clonar el repositorio:
+   ```bash
+   git clone (https://github.com/90cris/cita-rapida-agenda.git)
