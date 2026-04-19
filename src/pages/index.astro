@@ -1,0 +1,40 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Bienvenido a CitaRápida">
+    <div class="flex flex-col items-center justify-center min-h-[60vh] text-center">
+        <h1 class="text-4xl font-black text-slate-900 mb-4">CitaRápida ⚡️</h1>
+        <p class="text-slate-500 mb-8">Crea tu agenda compartible en segundos.</p>
+        
+        <div class="flex flex-col gap-4 w-full max-w-sm">
+            <input 
+                type="text" 
+                id="profesional-name" 
+                placeholder="Escribe tu nombre (ej: dr-soto)" 
+                class="p-3 border rounded-xl shadow-sm outline-none focus:ring-2 focus:ring-blue-500"
+            />
+            <button 
+                id="btn-crear"
+                class="bg-blue-600 text-white font-bold py-3 rounded-xl hover:bg-blue-700 transition-all shadow-lg"
+            >
+                Crear mi Agenda
+            </button>
+        </div>
+    </div>
+</Layout>
+
+<script>
+    const btn = document.getElementById('btn-crear');
+    const input = document.getElementById('profesional-name') as HTMLInputElement;
+
+    btn?.addEventListener('click', () => {
+        const nombre = input.value.trim().toLowerCase().replace(/\s+/g, '-');
+        if (nombre) {
+            // Esto te redirige de "/" a "/nombre-que-escribiste"
+            window.location.href = `/${nombre}`;
+        } else {
+            alert("Por favor, escribe un nombre");
+        }
+    });
+</script>
