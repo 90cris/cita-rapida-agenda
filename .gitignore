@@ -22,3 +22,7 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+# Variables de entorno locales
+.env
+.env.production
+.env.local
