@@ -8,17 +8,21 @@ const { title } = Astro.props;
 
 <!doctype html>
 <html lang="es">
-	<head>
-	
-		<meta charset="UTF-8" />
-		<!-- <meta name="description" content="CitaRápida - Agendamiento simple" /> -->
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<title>{title}</title>
-	</head>
-<body class="bg-slate-50 text-slate-900 antialiased min-h-screen bg-cover bg-center bg-fixed"
-        style="background-image: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.8)), url('/escritorio.jpg');">
-        <main class="max-w-2xl mx-auto px-4 py-12">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width" />
+        <link rel="icon" type="image/svg+xml" href="/icono-cita.svg" />
+        <title>{title}</title>
+    </head>
+<body class="antialiased min-h-screen bg-fixed bg-center bg-no-repeat"
+        style="
+            background-color: #0f172a; 
+            background-image: 
+                linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.85)), 
+                url('/escritorio.jpg');
+            background-size: cover;
+        ">
+        <main class="max-w-2xl mx-auto px-4 py-12 relative z-10">
             <slot />
         </main>
     </body>

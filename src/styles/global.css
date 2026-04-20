@@ -1,3 +1,28 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@layer base {
+  /* Mantiene los iconos del calendario visibles en fondo oscuro */
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+  }
+  
+  body {
+    /* Mantenemos tus clases base de Tailwind */
+    @apply antialiased min-h-screen bg-fixed bg-center bg-no-repeat;
+    
+    /* Forzamos que el fondo se comporte como 'cover' pero sin deformarse */
+    background-size: cover;
+    /* Color de respaldo para evitar destellos blancos al cargar */
+    background-color: #0f172a; 
+  }
+
+  /* Ajuste para evitar el zoom exagerado en dispositivos móviles */
+  @media (max-width: 768px) {
+    body {
+      /* En móviles, fixed a veces causa problemas de rendimiento/zoom, 
+         con 'scroll' la imagen se queda al inicio y el contenido fluye sobre el color oscuro */
+      background-attachment: scroll;
+      background-size: 100% auto;
+    }
+  }
+}

@@ -26,3 +26,5 @@ pnpm-debug.log*
 .env
 .env.production
 .env.local
+# Local Netlify folder
+.netlify
