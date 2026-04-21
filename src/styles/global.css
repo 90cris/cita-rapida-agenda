@@ -8,12 +8,11 @@
   
   body {
     /* Mantenemos tus clases base de Tailwind */
-    @apply antialiased min-h-screen bg-fixed bg-center bg-no-repeat;
-    
-    /* Forzamos que el fondo se comporte como 'cover' pero sin deformarse */
-    background-size: cover;
-    /* Color de respaldo para evitar destellos blancos al cargar */
-    background-color: #0f172a; 
+  @apply antialiased min-h-screen;
+    /* Eliminamos las propiedades de fondo de aquí para que no interfieran */
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
   }
 
   /* Ajuste para evitar el zoom exagerado en dispositivos móviles */
